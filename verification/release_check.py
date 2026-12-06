@@ -29,9 +29,10 @@ def run(label, args, *, selected=False):
                             encoding="utf-8", errors="replace")
     report.append(f"\n{label}\n$ {' '.join(map(str, args))}\nexit={result.returncode}")
     if selected:
-        report.extend(row for row in result.stdout.splitlines() if row.startswith(("OK", "TEST OK", "Zkušební")))
+        report.extend(row.rstrip() for row in result.stdout.splitlines()
+                      if row.startswith(("OK", "TEST OK", "Zkušební")))
     else:
-        report.extend((result.stdout + result.stderr).splitlines()[-12:])
+        report.extend(row.rstrip() for row in (result.stdout + result.stderr).splitlines()[-12:])
     print(f"{label}: exit {result.returncode}")
     if result.returncode:
         raise RuntimeError(f"{label} failed; see {OUTPUT}")
@@ -91,4 +92,4 @@ if __name__ == "__main__":
         report.append(f"RESULT: FAIL · {type(error).__name__}: {error}")
         raise
     finally:
-        OUTPUT.write_text("\n".join(report) + "\n", encoding="utf-8")
+        OUTPUT.write_text("\n".join(row.rstrip() for row in report) + "\n", encoding="utf-8")

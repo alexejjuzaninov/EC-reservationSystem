@@ -20,8 +20,10 @@
 | A1 · Zajistit nabíjení | | | | | `NOT RUN` |
 | A2 · Zrušit jinou rezervaci | | | | | `NOT RUN` |
 
-**Zjištění:** doplnit z pozorování, včetně neúspěšných kroků.  
-**Rozhodnutí týmu:** co ponechat, změnit nebo znovu prověřit a proč.  
+**Zjištění:** doplnit z pozorování, včetně neúspěšných kroků.
+
+**Rozhodnutí týmu:** co ponechat, změnit nebo znovu prověřit a proč.
+
 **Limit:** jeden proxy účastník neprokazuje vhodnost pro všechny řidiče ani skutečný provoz plateb a nabíječek.
 
 Tento záznam se má vyplnit před finálním ZIPem. Dokud je `NOT RUN`, C12 není splněno.

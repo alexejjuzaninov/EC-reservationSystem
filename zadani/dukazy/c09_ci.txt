@@ -1,0 +1,9 @@
+C09 · GitHub Actions
+Workflow: Release check
+Run: https://github.com/alexejjuzaninov/EC-reservationSystem/actions/runs/47669166455
+Branch: EC-rework
+Commit: f9cbfa6c8c48206c57d0ae808f9eea19dfd74b2a
+Finished: 2026-12-06 15:51 UTC
+Result: completed / success
+Build and verify with PostgreSQL: success
+Release log artifact: uploaded

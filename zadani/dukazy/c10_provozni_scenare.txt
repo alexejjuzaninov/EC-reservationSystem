@@ -1,0 +1,39 @@
+C10 · 2026-12-06T15:40:52+00:00
+Commit: 0eceb7d; project: swi-c09c10; test data: demo users and future slot
+Slot: 2027-02-11T12:00:00Z – 2027-02-11T13:00:00Z
+
+1. Successful booking
+Create HTTP: expected 201; actual 201
+Request HTTP: expected 200; actual 200
+Request state: expected PENDING_APPROVAL; actual PENDING_APPROVAL
+Approve HTTP: expected 200; actual 200
+Approve response: expected CONFIRMED; actual CONFIRMED
+Independent DB read: expected CONFIRMED; actual CONFIRMED
+Booking ID: 17ec8026-52c9-46f9-a7f3-e81996f31893
+
+2. Overlap rejection
+Second create HTTP: expected 201; actual 201
+Second confirm HTTP: expected 409; actual 409
+Rejected draft DB state: expected DRAFT; actual DRAFT
+Confirmed booking survives: expected CONFIRMED; actual CONFIRMED
+Routine overlap returns 409; no ERROR log is needed for this domain decision.
+
+3. Primary DB outage and recovery
+Read while DB unavailable: expected 503; actual 503
+Relevant app log lines (max 8):
+app-1  | 2026-12-06T15:41:23.919Z ERROR 1 --- [ec-reservation-preview] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+app-1  | org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection
+app-1  | Caused by: org.postgresql.util.PSQLException: The connection attempt failed.
+app-1  | 2026-12-06T15:41:24.039Z ERROR 1 --- [ec-reservation-preview] [o-18080-exec-10] com.ec.reservation.api.ApiErrors         : Database unavailable during GET /api/bookings: CannotGetJdbcConnectionException -> HTTP 503
+Read after DB recovery: expected 200; actual 200
+Persisted booking after DB recovery: expected CONFIRMED; actual CONFIRMED
+
+4. Application restart
+Persisted booking after app restart: expected CONFIRMED; actual CONFIRMED
+New operation after restart: expected 201; actual 201
+New draft DB state: expected DRAFT; actual DRAFT
+New draft ID: 10ffe524-d96a-4282-97b1-f58595c53b83
+app-1  | 2026-12-06T15:41:46.196Z  INFO 1 --- [ec-reservation-preview] [           main] c.ec.reservation.ReservationApplication  : Starting ReservationApplication v0.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+app-1  | 2026-12-06T15:41:48.066Z  INFO 1 --- [ec-reservation-preview] [           main] c.ec.reservation.ReservationApplication  : Started ReservationApplication in 2.174 seconds (process running for 2.489)
+
+Verdict: four scenarios passed; DB state checked separately from logs.

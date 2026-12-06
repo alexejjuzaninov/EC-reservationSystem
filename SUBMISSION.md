@@ -4,7 +4,7 @@
 
 - **Tým:** SW-DEV-AJVZMPIA — Viacheslav Zlobin, Maksym Panfilov, Aleksej Južaninov, Ivan Akulovich. Studentská ID: **doplní tým před odevzdáním**.
 - **Repozitář:** `https://github.com/alexejjuzaninov/EC-reservationSystem`
-- **Ověřený commit kódu:** tag `c09-rc1` → `0eceb7d` (větev `EC-rework`); ZIP obsahuje i novější dokumentační záznamy, bez další změny aplikační logiky.
+- **Verze ZIP:** přesný commit a případné lokální změny uvádí `ARCHIVE_VERSION.txt` uvnitř archivu. Ověřený kód: tag `c09-rc1` → `0eceb7d` (větev `EC-rework`); pozdější dokumentační commity nemění aplikační logiku.
 - **Spuštění, sestavení a testy:** [README](README.md), části „Lokální spuštění“ a „Sestavení a ověření“. Testovací data připravují migrace V1–V22; scénáře C09/C10 používají izolované Compose projekty.
 
 ## Co produkt umí

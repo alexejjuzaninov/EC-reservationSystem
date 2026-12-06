@@ -35,8 +35,13 @@ def main():
     args = parser.parse_args()
     submission = (ROOT / "SUBMISSION.md").read_text(encoding="utf-8")
     validation = (ROOT / "zadani" / "12_validace.md").read_text(encoding="utf-8")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    changed = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"],
+                                      cwd=ROOT, text=True).strip()
     if args.final and ("NOT RUN" in validation or "doplní tým" in submission):
         raise SystemExit("Final ZIP is blocked: finish C12 validation and student IDs first")
+    if args.final and changed:
+        raise SystemExit("Final ZIP is blocked: commit project changes before packaging")
     name = "SWI_SW-DEV-AJVZMPIA.zip" if args.final else "SWI_SW-DEV-AJVZMPIA_DRAFT.zip"
     output = ROOT / "target" / name
     output.parent.mkdir(exist_ok=True)
@@ -44,10 +49,14 @@ def main():
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
         for name, path in files:
             archive.write(path, name)
+        archive.writestr("ARCHIVE_VERSION.txt",
+                         f"Repository commit: {commit}\nTracked changes: {changed or 'none'}\n"
+                         "Verified application commit: 0eceb7d (tag c09-rc1)\n")
     with zipfile.ZipFile(output) as archive:
         bad = archive.testzip()
         assert bad is None, f"Corrupt member: {bad}"
         assert "SUBMISSION.md" in archive.namelist()
+        assert "ARCHIVE_VERSION.txt" in archive.namelist()
         assert "src/main/java/com/ec/reservation/booking/BookingService.java" in archive.namelist()
         assert "zadani/12_validace.md" in archive.namelist()
     print(f"{output} · {len(files)} files · {output.stat().st_size:,} bytes")

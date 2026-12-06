@@ -46,7 +46,7 @@
 | C06 | [Externí hodnocení](zadani/06_externi_hodnoceni.md): týmu nebyl přidělen projekt jiné skupiny; hodnocení neproběhlo |
 | C07 | [Technická kontrola](zadani/07_technicke_review.md), [rizika a status](zadani/07_rizika_a_stav.md), [šest snímků](zadani/stav_projektu.pptx); kontrolu provedl asistent, ne další člen týmu |
 | C08 | [Řízená změna CR-01 a rozhodnutí ACCEPT](zadani/08_rizena_zmena_a_predani.md) |
-| C09 | [Kandidát verze](zadani/09_release.md), [automatický běh](zadani/dukazy/c09_release_run.txt); lidské review / opakování druhým členem čeká |
+| C09 | [Kandidát verze](zadani/09_release.md), [čistý lokální běh](zadani/dukazy/c09_release_run.txt), [CI success](zadani/dukazy/c09_ci.txt); lidské review / opakování druhým členem čeká |
 | C10 | [Čtyři provozní situace](zadani/10_provoz.md), [pozorování](zadani/dukazy/c10_provozni_scenare.txt) |
 | C11 | [Čtyři plány A–D](zadani/11_validace.md), [karta účastníka](zadani/11_karta_ucastnika.md) |
 | C12 | [Záznam validace](zadani/12_validace.md): `NOT RUN`, chybí skutečný účastník mimo tým |

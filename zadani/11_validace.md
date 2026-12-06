@@ -6,6 +6,8 @@
 
 **Ověření výsledku:** při tvrzení „rezervováno“ moderátor samostatně přečte `reservation.bookings.status` podle ID a detail rezervace v aplikaci. `DRAFT` a `PENDING_APPROVAL` nejsou potvrzené místo. Při schválení kontroluje `CONFIRMED`; při zrušení `CANCELLED`. Nečte pouze úspěšnou hlášku na obrazovce. Účastníkovi se SQL ani očekávaný stav neukazuje.
 
+Technická příprava 6. 12. ověřila, že stanice je vidět v Discover, formulář ukazuje souhlas vlastníka, A1 je volný a A2 je v DB potvrzený. Nejde o výsledek účastníka.
+
 **Účastník:** jeden člověk mimo tým, který aplikaci dosud nezná; může jít o studenta zastupujícího řidiče. Souhlas stačí ústní, v protokolu bude jen `P1`. Jeden takový člověk neprokazuje vhodnost pro všechny řidiče ani pro produkční provoz.
 
 ## A · Pozorované úlohy

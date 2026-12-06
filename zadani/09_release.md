@@ -1,6 +1,6 @@
 # C09 · Kandidát verze
 
-**Změna:** CR-01 z [C08](08_rizena_zmena_a_predani.md), schvalování rezervace vlastníkem. Rozhodnutí `ACCEPT`. Před změnou: commit `6fa569b`, schéma V21. Implementace: commit `1f91b87`, schéma V22. Ověřený kandidát: commit `0eceb7d` (stejná rezervační logika V22, doplněná diagnostika z C10). Rozsah zůstává u rezervací, politiky stanice, stavů, webového zobrazení a oznámení; mapa se kvůli této změně nemění.
+**Změna:** CR-01 z [C08](08_rizena_zmena_a_predani.md), schvalování rezervace vlastníkem. Rozhodnutí `ACCEPT`. Před změnou: commit `6fa569b`, schéma V21. Implementace: commit `1f91b87`, schéma V22. Ověřený kandidát: tag `c09-rc1` → commit `0eceb7d` (stejná rezervační logika V22, doplněná diagnostika z C10). Rozsah zůstává u rezervací, politiky stanice, stavů, webového zobrazení a oznámení; mapa se kvůli této změně nemění.
 
 **Kontrola změny:** porovnal jsem `BookingService.confirm/decide`, migraci V22, chybové větve a očekávání v [C02](02_specifikace_operaci.md). Vlastník je ověřen před rozhodnutím; čekající žádost neobsazuje místo ani nespouští platbu; schválení znovu kontroluje dostupnost a běží v transakci. Ochranu při souběhu tvoří zámek rozvrhu a databázové omezení. Skripty níže zkoušejí cizí rozhodnutí, zamítnutí, konflikt, expiraci a souběh. Tuto kontrolu provedl asistent; nejde o review druhého člena týmu.
 

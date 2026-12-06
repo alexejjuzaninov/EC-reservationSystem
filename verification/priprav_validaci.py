@@ -12,7 +12,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from overeni_rezervaci import ANNA, ILYA, STATION, api, booking_state, find_slot
+from overeni_rezervaci import ANNA, ILYA, STATION, api, booking_state
 
 
 PROJECT = os.environ.get("COMPOSE_PROJECT_NAME", "swi-validation")
@@ -36,23 +36,25 @@ def wait_api():
     raise RuntimeError("Validation API did not start in two minutes")
 
 
-def different_slot(first_start):
-    instant = dt.datetime.fromisoformat(first_start.replace("Z", "+00:00"))
-    for offset in range(1, 21):
-        candidate = instant + dt.timedelta(days=offset)
+def free_slot(first_day, offsets):
+    for offset in offsets:
+        candidate = dt.datetime.combine(first_day + dt.timedelta(days=offset),
+                                        dt.time(12), dt.timezone.utc)
         start = candidate.isoformat().replace("+00:00", "Z")
         end = (candidate + dt.timedelta(hours=1)).isoformat().replace("+00:00", "Z")
         query = urllib.parse.urlencode({"startAt": start, "endAt": end})
         status, answer = api(f"/stations/{STATION}/availability?{query}")
         if status == 200 and answer["available"]:
             return start, end
-    raise RuntimeError("No second free slot found")
+    raise RuntimeError("No free validation slot found")
 
 
 def main():
     wait_api()
-    first_start, first_end = find_slot()
-    second_start, second_end = different_slot(first_start)
+    today = dt.datetime.now(dt.timezone.utc).date()
+    first_start, first_end = free_slot(today, range(8, 24))
+    first_day = dt.datetime.fromisoformat(first_start.replace("Z", "+00:00")).date()
+    second_start, second_end = free_slot(first_day, range(1, 10))
     payload = {"stationId": STATION, "startAt": second_start, "endAt": second_end}
     code, draft = api("/bookings", actor=ANNA, body=payload)
     assert code == 201, f"Create: HTTP {code}"

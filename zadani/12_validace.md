@@ -12,7 +12,7 @@
 | Datum, místo, délka | |
 | Testovaný commit a způsob spuštění | |
 | Účastník: zamýšlený uživatel, nebo proxy? | |
-| Připravené termíny a ID vzorových rezervací | |
+| Připravené termíny a ID vzorových rezervací | A1 14. 12. 2026 13:00; A2 15. 12. 2026 13:00, ID `849e52a9-2f89-4438-8b98-b702ac8ceaf0`; [kontrola DB](dukazy/c11_priprava.txt). Před sezením znovu ověřit, že A1 je volný a A2 potvrzený. |
 | Změny oproti plánu před začátkem | |
 
 | Úloha | Kroky a doslovná slova účastníka | Čas, chyba, pomoc | Co si účastník myslel | Skutečný stav v aplikaci a DB | Výsledek |

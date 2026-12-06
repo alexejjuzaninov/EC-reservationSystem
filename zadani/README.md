@@ -20,7 +20,7 @@
 | C09 | [Kandidát verze](09_release.md) | build, integrace, čistý checkout a rozhodnutí |
 | C10 | [Provozní zkouška](10_provoz.md) | úspěch, konflikt, výpadek DB a restart |
 | C11 | [Plán validace](11_validace.md) | čtyři metody A–D a karta účastníka |
-| C12 | [Záznam validace](12_validace.md) | čeká na skutečného účastníka mimo tým |
+| C12 | [Záznam validace](12_validace.md) | pozorování nového účastníka a kontrola uložených stavů |
 
 [Diagramy](diagramy/) obsahují kontext, strukturu prototypu, cílovou architekturu, skutečné i cílové nasazení, tři use case pohledy, komponenty, sekvenci, stavy, aktivitu, doménový a návrhový model. [Obrazovky](obrazovky/) ukazují řidiče, vlastníka a správce. [Prezentace stavu](stav_projektu.pptx) má šest snímků.
 

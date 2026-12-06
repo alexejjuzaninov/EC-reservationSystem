@@ -24,6 +24,6 @@ Potřebujete Java 21, Maven, Python 3 a Docker Compose. Příkaz `mvn clean veri
 
 Provozní scénáře C10 používají jiný izolovaný projekt: `docker compose -p swi-c09c10 up -d --build`, pak `python verification/provozni_scenare.py`. Skript v tomto projektu krátce odpojí primární DB, obnoví ji a restartuje aplikaci. Výsledek je v `zadani/dukazy/c10_provozni_scenare.txt`. Po ověření stačí `docker compose -p swi-c09c10 down` (bez `-v`, data zůstanou dostupná pro kontrolu).
 
-Pro C11/C12 jsou [plán](zadani/11_validace.md) a [karta účastníka](zadani/11_karta_ucastnika.md). Před sezením spusťte `docker compose -p swi-validation up -d --build` a `python verification/priprav_validaci.py`; skript připraví dva termíny a jeden potvrzený záznam. Termíny z `zadani/dukazy/c11_priprava.txt` opište na kartu. Písemné výsledky patří do [C12](zadani/12_validace.md); veřejný náhled je pouze pro čtení a k validaci rezervací nestačí.
+Pro C11/C12 jsou [plán](zadani/11_validace.md), [karta účastníka](zadani/11_karta_ucastnika.md) a [záznam výsledků](zadani/12_validace.md). K dalšímu sezení použijte `docker compose -p swi-validation up -d --build` a `python verification/priprav_validaci.py`; skript připraví nové testovací termíny. Před sezením přepište termíny z `zadani/dukazy/c11_priprava.txt` na kartu. Veřejný náhled je pouze pro čtení a k validaci rezervací nestačí.
 
 České podklady k předmětu, diagramy a obrazovky jsou v [zadani](zadani/README.md).

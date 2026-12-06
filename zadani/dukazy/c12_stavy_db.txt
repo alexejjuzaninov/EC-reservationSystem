@@ -1,0 +1,23 @@
+C12 · Kontrola uloženého stavu, 6. 12. 2026
+Prostředí: izolovaný Compose projekt swi-validation, schéma Flyway V22.
+Testovaný kód: c09-rc1 (0eceb7d); dokumentační stav při kontrole: c45883d.
+
+Mezistav po podání první žádosti a zrušení druhé rezervace, před rozhodnutím vlastníka:
+$ docker compose -p swi-validation exec -T db-primary psql -U postgres -d ec_reservation -At -c "SELECT id, status, start_at, end_at FROM reservation.bookings WHERE id IN ('849e52a9-2f89-4438-8b98-b702ac8ceaf0','58fe92a9-c4f2-49ac-94f3-699ad2280f8a') ORDER BY start_at"
+58fe92a9-c4f2-49ac-94f3-699ad2280f8a|PENDING_APPROVAL|2026-12-14 12:00:00+00|2026-12-14 13:00:00+00
+849e52a9-2f89-4438-8b98-b702ac8ceaf0|CANCELLED|2026-12-15 12:00:00+00|2026-12-15 13:00:00+00
+
+Přímé čtení reservation.bookings po průchodu:
+$ docker compose -p swi-validation exec -T db-primary psql -U postgres -d ec_reservation -At -c "SELECT id, status, start_at, end_at FROM reservation.bookings WHERE id IN ('849e52a9-2f89-4438-8b98-b702ac8ceaf0','58fe92a9-c4f2-49ac-94f3-699ad2280f8a') ORDER BY start_at"
+58fe92a9-c4f2-49ac-94f3-699ad2280f8a|CONFIRMED|2026-12-14 12:00:00+00|2026-12-14 13:00:00+00
+849e52a9-2f89-4438-8b98-b702ac8ceaf0|CANCELLED|2026-12-15 12:00:00+00|2026-12-15 13:00:00+00
+
+Události reservation.outbox, čas UTC:
+$ docker compose -p swi-validation exec -T db-primary psql -U postgres -d ec_reservation -At -c "SELECT booking_id, event_type, created_at FROM reservation.outbox WHERE booking_id IN ('849e52a9-2f89-4438-8b98-b702ac8ceaf0','58fe92a9-c4f2-49ac-94f3-699ad2280f8a') ORDER BY created_at"
+849e52a9-2f89-4438-8b98-b702ac8ceaf0|REQUESTED|2026-12-06 15:46:02.806354+00
+849e52a9-2f89-4438-8b98-b702ac8ceaf0|BOOKED|2026-12-06 15:46:02.817561+00
+58fe92a9-c4f2-49ac-94f3-699ad2280f8a|REQUESTED|2026-12-06 20:47:52.051761+00
+849e52a9-2f89-4438-8b98-b702ac8ceaf0|CANCELLED|2026-12-06 20:52:21.111018+00
+58fe92a9-c4f2-49ac-94f3-699ad2280f8a|BOOKED|2026-12-06 20:56:43.928576+00
+
+DB dokládá výsledek operací; pozorování a výroky účastníka jsou v protokolu C12.

@@ -51,8 +51,8 @@
 | C09 | [Kandidát verze](zadani/09_release.md), [CI success](zadani/dukazy/c09_ci.txt), [čistý běh Alekseje Južaninova](zadani/dukazy/c09_peer_run_aleksej.txt); review bez připomínek, demo GO |
 | C10 | [Čtyři provozní situace](zadani/10_provoz.md), [pozorování](zadani/dukazy/c10_provozni_scenare.txt) |
 | C11 | [Čtyři plány A–D](zadani/11_validace.md), [karta účastníka](zadani/11_karta_ucastnika.md) |
-| C12 | [Záznam validace](zadani/12_validace.md): `NOT RUN`, chybí skutečný účastník mimo tým |
+| C12 | [Ověření s novým účastníkem](zadani/12_validace.md), [nezávislá kontrola DB](zadani/dukazy/c12_stavy_db.txt); oba postupy dokončeny, porozumění čekajícímu stavu před schválením nezaznamenáno |
 
 ## Technický závěr
 
-Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL, čistá reprodukce druhým členem a obnova po výpadku byly ověřeny, viz C09/C10. **Pro lokální demo: GO. Pro finální odevzdání: HOLD**, dokud neproběhne C12 sezení s novým uživatelem.
+Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL, čistá reprodukce druhým členem a obnova po výpadku byly ověřeny, viz C09/C10. C12 doložila dokončení obou úloh jedním novým účastníkem; jistota před schválením nebyla slovně ověřena. **Pro lokální demo: GO. K odevzdání: READY**, s uvedenou výjimkou C06, o níž je podle týmu vyučující informován.

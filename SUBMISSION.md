@@ -6,7 +6,7 @@
 - **Kontakt pro hodnocení:** Aleksej Južaninov (`iuz0001`, přes LMS).
 - **Repozitář:** `https://github.com/alexejjuzaninov/EC-reservationSystem`
 - **Online demo:** [ec.vezem1r.com](https://ec.vezem1r.com/) přes Cloudflare; ukázkový průchod bez ukládání změn.
-- **Verze ZIP:** přesný commit a případné lokální změny uvádí `ARCHIVE_VERSION.txt` uvnitř archivu. Ověřený kód: tag `c09-rc1` → `0eceb7d` (větev `EC-rework`); pozdější dokumentační commity nemění aplikační logiku.
+- **Verze ZIP:** přesný commit a případné lokální změny uvádí `ARCHIVE_VERSION.txt` uvnitř archivu. Ověřený kód: tag `c09-rc1` → `0eceb7d`; pozdější dokumentační commity nemění aplikační logiku.
 - **Spuštění, sestavení a testy:** [README](README.md), části „Lokální spuštění“ a „Sestavení a ověření“. Testovací data připravují migrace V1–V22; scénáře C09/C10 používají izolované Compose projekty.
 
 ## Co produkt umí

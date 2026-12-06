@@ -6,9 +6,9 @@
 
 | Úloha | Pozorování | Nezávislá kontrola | Výsledek |
 |---|---|---|---|
-| A1 · Zajistit nabíjení | P1 našel Stromovka Home Charger, vybral 14. 12. 13:00–14:00 a podal žádost. Po pozdějším schválení uvedl jako známky jistoty oznámení, zprávu na obrazovce a stav v My trips. Podle sdělení týmu bez chyby a nápovědy. Jeho odpověď na jistotu místa **před** schválením nebyla zaznamenána. | Žádost `58fe92a9-c4f2-49ac-94f3-699ad2280f8a`: nejprve `PENDING_APPROVAL`, po schválení `CONFIRMED`; [DB a události](dukazy/c12_stavy_db.txt). | Postup dokončen; porozumění čekajícímu stavu neověřeno. |
+| A1 · Zajistit nabíjení | P1 našel Stromovka Home Charger, vybral 14. 12. 13:00–14:00 a podal žádost. Po pozdějším schválení uvedl jako známky jistoty oznámení, zprávu na obrazovce a stav v My trips. Podle sdělení týmu bez chyby a nápovědy. V dodatečné odpovědi uvedl, že už před schválením chápal žádost jako čekající: upozornila ho zpráva na obrazovce a označení rezervace. | Žádost `58fe92a9-c4f2-49ac-94f3-699ad2280f8a`: nejprve `PENDING_APPROVAL`, po schválení `CONFIRMED`; [DB a události](dukazy/c12_stavy_db.txt). | Splněno; porozumění čekajícímu stavu potvrdil účastník dodatečně. |
 | A2 · Zrušit jinou rezervaci | P1 samostatně použil seznam a filtry, našel potvrzenou rezervaci na 15. 12. 13:00–14:00 a zrušil ji. Podle sdělení týmu bez chyby a nápovědy. | Rezervace `849e52a9-2f89-4438-8b98-b702ac8ceaf0`: `CONFIRMED` před sezením, poté `CANCELLED`; [DB a události](dukazy/c12_stavy_db.txt). | Splněno. |
 
 P1 podle předaných poznámek ocenil vzhled a jednoduchost aplikace; doslovný přepis těchto slov nevznikl. Nebyly hlášeny chyby rozhraní.
 
-**Závěr týmu:** oba úkoly šlo v testovací instanci dokončit a uložený stav odpovídá výsledku na obrazovce. Ponecháme současný postup. V dalším sezení se výslovně zeptáme, zda řidič chápe čekající žádost ještě před schválením; tato odpověď zde chybí. Jeden účastník a simulované platby neprokazují vhodnost pro skutečný provoz.
+**Závěr týmu:** oba úkoly šlo v testovací instanci dokončit a uložený stav odpovídá výsledku na obrazovce. P1 podle vlastní dodatečné odpovědi rozlišil čekající žádost od potvrzené rezervace. Ponecháme současný postup. Odpověď o čekajícím stavu nebyla zachycena přímo v okamžiku žádosti; jeden účastník a simulované platby neprokazují vhodnost pro skutečný provoz.

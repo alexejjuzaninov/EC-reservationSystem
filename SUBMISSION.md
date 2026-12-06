@@ -6,8 +6,8 @@
 - **Kontakt pro hodnocení:** Aleksej Južaninov (`iuz0001`, přes LMS).
 - **Repozitář:** `https://github.com/alexejjuzaninov/EC-reservationSystem`
 - **Online demo:** [ec.vezem1r.com](https://ec.vezem1r.com/) přes Cloudflare; ukázkový průchod bez ukládání změn.
-- **Verze ZIP:** přesný commit a případné lokální změny uvádí `ARCHIVE_VERSION.txt` uvnitř archivu. Ověřený kód: tag `c09-rc1` → `0eceb7d`; pozdější dokumentační commity nemění aplikační logiku.
-- **Spuštění, sestavení a testy:** [README](README.md), části „Lokální spuštění“ a „Sestavení a ověření“. Testovací data připravují migrace V1–V22; scénáře C09/C10 používají izolované Compose projekty.
+- **Verze:** přesný commit odevzdaného ZIPu je v `ARCHIVE_VERSION.txt`; ověřený kandidát je `c09-rc1`.
+- **Spuštění a testy:** [README](README.md).
 
 ## Co produkt umí
 
@@ -34,7 +34,7 @@
 | Provedené pozitivní, negativní a paralelní scénáře | [C09 automatický běh](zadani/dukazy/c09_release_run.txt), [C05 evidence](zadani/dukazy/) |
 | Provozní výpadek a obnova | [C10](zadani/10_provoz.md) |
 
-**Omezení:** platba a telemetrie jsou simulované; role jsou demo, nikoli produkční identita. Zátěž při více než dvou souběžných požadavcích a externí validace uživatelem zatím nejsou doložené.
+**Omezení:** platba a telemetrie jsou simulované; role jsou demo. Větší souběžná zátěž nebyla měřena. [Ověření s novým uživatelem](zadani/12_validace.md) proběhlo s jedním účastníkem.
 
 ## Rejstřík podkladů C01–C12
 

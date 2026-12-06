@@ -51,4 +51,4 @@ Potom účastník v aplikaci zkusí najít termín a podat žádost. Moderátor 
 
 Moderátor po každém kroku zapisuje, co účastník věří o stavu, zda žádal o pomoc a co ukazuje obrazovka. Nezávisle zkontroluje DB po žádosti (`PENDING_APPROVAL`), po schválení (`CONFIRMED`) a po zrušení (`CANCELLED`). Závěrečné otázky: „Ve kterém okamžiku jste měl(a) jistotu, že místo máte?“ a „Co bylo při změně plánu nejasné?“. Pilot neověří dlouhodobý provoz, reálné platby ani chování všech rolí.
 
-**C12:** zvolíme A, protože přímo ukáže, zda nový řidič splní hlavní cíl bez návodu. Skutečné výsledky jsou zatím `NOT RUN`; do [záznamu C12](12_validace.md) patří až po sezení.
+**C12:** zvolenou metodu A jsme provedli s novým účastníkem; [výsledek a ověření DB](12_validace.md) jsou v samostatném záznamu.

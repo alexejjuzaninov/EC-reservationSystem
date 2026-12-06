@@ -48,11 +48,11 @@
 | C06 | [Externí hodnocení](zadani/06_externi_hodnoceni.md): týmu nebyl přidělen projekt jiné skupiny; hodnocení neproběhlo |
 | C07 | [Technická kontrola](zadani/07_technicke_review.md), [rizika a status](zadani/07_rizika_a_stav.md), [šest snímků](zadani/stav_projektu.pptx) |
 | C08 | [Řízená změna CR-01 a rozhodnutí ACCEPT](zadani/08_rizena_zmena_a_predani.md) |
-| C09 | [Kandidát verze](zadani/09_release.md), [čistý lokální běh](zadani/dukazy/c09_release_run.txt), [CI success](zadani/dukazy/c09_ci.txt); Aleksej Južaninov je určeným recenzentem, jeho závěr a reprodukce čekají |
+| C09 | [Kandidát verze](zadani/09_release.md), [CI success](zadani/dukazy/c09_ci.txt), [čistý běh Alekseje Južaninova](zadani/dukazy/c09_peer_run_aleksej.txt); review bez připomínek, demo GO |
 | C10 | [Čtyři provozní situace](zadani/10_provoz.md), [pozorování](zadani/dukazy/c10_provozni_scenare.txt) |
 | C11 | [Čtyři plány A–D](zadani/11_validace.md), [karta účastníka](zadani/11_karta_ucastnika.md) |
 | C12 | [Záznam validace](zadani/12_validace.md): `NOT RUN`, chybí skutečný účastník mimo tým |
 
 ## Technický závěr
 
-Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL a obnova po výpadku byly ověřeny, viz C09/C10. **Pro lokální demo: CONDITIONAL. Pro finální odevzdání: HOLD**, dokud neproběhne C12 sezení a review s čistou reprodukcí druhým členem týmu.
+Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL, čistá reprodukce druhým členem a obnova po výpadku byly ověřeny, viz C09/C10. **Pro lokální demo: GO. Pro finální odevzdání: HOLD**, dokud neproběhne C12 sezení s novým uživatelem.

@@ -1,7 +1,9 @@
 # EC Reservation · podklady SWI
 
-**Tým SW-DEV-AJVZMPIA:** Viacheslav Zlobin, Maksym Panfilov, Aleksej Južaninov, Ivan Akulovich.  
+**Tým SW-DEV-AJVZMPIA:** Viacheslav Zlobin (`zlo0023`), Maksym Panfilov (`pan0137`), Aleksej Južaninov (`iuz0001`), Ivan Akulovich (`AKU0003`).
 **Projekt:** rezervační systém pro nabíjecí stanice provozované EC, firmami a soukromými vlastníky.
+
+**Online demo:** [ec.vezem1r.com](https://ec.vezem1r.com/) přes Cloudflare. Rezervační postup lze projít v prohlížeči; pro ověření uloženého stavu slouží místní instance podle [README](../README.md).
 
 Řidič hledá stanici na mapě, volí termín a sleduje rezervaci. U vybraných stanic rozhoduje vlastník o žádosti; EC získává provizi 12 %. Platby a telemetrie jsou v prototypu simulované.
 

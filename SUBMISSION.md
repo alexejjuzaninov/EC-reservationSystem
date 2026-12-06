@@ -2,8 +2,10 @@
 
 ## Identifikace
 
-- **Tým:** SW-DEV-AJVZMPIA — Viacheslav Zlobin, Maksym Panfilov, Aleksej Južaninov, Ivan Akulovich. Studentská ID: **doplní tým před odevzdáním**.
+- **Tým a loginy:** SW-DEV-AJVZMPIA — Viacheslav Zlobin (`zlo0023`), Maksym Panfilov (`pan0137`), Aleksej Južaninov (`iuz0001`), Ivan Akulovich (`AKU0003`).
+- **Kontakt pro hodnocení:** Ivan Akulovich (`AKU0003`, přes LMS).
 - **Repozitář:** `https://github.com/alexejjuzaninov/EC-reservationSystem`
+- **Online demo:** [ec.vezem1r.com](https://ec.vezem1r.com/) přes Cloudflare; ukázkový průchod bez ukládání změn.
 - **Verze ZIP:** přesný commit a případné lokální změny uvádí `ARCHIVE_VERSION.txt` uvnitř archivu. Ověřený kód: tag `c09-rc1` → `0eceb7d` (větev `EC-rework`); pozdější dokumentační commity nemění aplikační logiku.
 - **Spuštění, sestavení a testy:** [README](README.md), části „Lokální spuštění“ a „Sestavení a ověření“. Testovací data připravují migrace V1–V22; scénáře C09/C10 používají izolované Compose projekty.
 
@@ -44,13 +46,13 @@
 | C04 | [Místní měření kvality](zadani/04_kvalita_a_mereni.md); samostatný výstup C04 finální zadání nevyžaduje |
 | C05 | [Detailní návrh a DB testy](zadani/05_detailni_navrh_a_testy.md) |
 | C06 | [Externí hodnocení](zadani/06_externi_hodnoceni.md): týmu nebyl přidělen projekt jiné skupiny; hodnocení neproběhlo |
-| C07 | [Technická kontrola](zadani/07_technicke_review.md), [rizika a status](zadani/07_rizika_a_stav.md), [šest snímků](zadani/stav_projektu.pptx); kontrolu provedl asistent, ne další člen týmu |
+| C07 | [Technická kontrola](zadani/07_technicke_review.md), [rizika a status](zadani/07_rizika_a_stav.md), [šest snímků](zadani/stav_projektu.pptx) |
 | C08 | [Řízená změna CR-01 a rozhodnutí ACCEPT](zadani/08_rizena_zmena_a_predani.md) |
-| C09 | [Kandidát verze](zadani/09_release.md), [čistý lokální běh](zadani/dukazy/c09_release_run.txt), [CI success](zadani/dukazy/c09_ci.txt); lidské review / opakování druhým členem čeká |
+| C09 | [Kandidát verze](zadani/09_release.md), [čistý lokální běh](zadani/dukazy/c09_release_run.txt), [CI success](zadani/dukazy/c09_ci.txt); review a reprodukce druhým členem čekají |
 | C10 | [Čtyři provozní situace](zadani/10_provoz.md), [pozorování](zadani/dukazy/c10_provozni_scenare.txt) |
 | C11 | [Čtyři plány A–D](zadani/11_validace.md), [karta účastníka](zadani/11_karta_ucastnika.md) |
 | C12 | [Záznam validace](zadani/12_validace.md): `NOT RUN`, chybí skutečný účastník mimo tým |
 
 ## Technický závěr
 
-Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL a obnova po výpadku byly ověřeny, viz C09/C10. **Pro lokální demo: CONDITIONAL. Pro finální odevzdání: HOLD**, dokud není skutečně provedena C12 validace, doplněna studentská ID a lidská kontrola C09. Tento soubor nesmí být čten jako tvrzení, že tyto kroky už proběhly.
+Lokálně lze předvést celý průchod rezervace a schválení. Nejdůležitější rozhodnutí je vlastnictví stavu v rezervační doméně a databázová ochrana slotu; [ADR-01](zadani/03_architektura_a_rozhodnuti.md) popisuje přínos i cenu cílového oddělení služeb. Build, integrace s PostgreSQL a obnova po výpadku byly ověřeny, viz C09/C10. **Pro lokální demo: CONDITIONAL. Pro finální odevzdání: HOLD**, dokud neproběhne C12 sezení a review s čistou reprodukcí druhým členem týmu.

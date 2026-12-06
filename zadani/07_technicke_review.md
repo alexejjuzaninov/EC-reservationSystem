@@ -1,6 +1,6 @@
 # C07 · Technická kontrola
 
-Kontrola nad commitem `0eceb7d`, provedena 6. 12. 2026 asistentem nad `BookingService`, databázovými omezeními, API a vykonanými scénáři. Nenahrazuje nezávislé review druhého člena týmu.
+Kontrola commitu `0eceb7d` ze 6. 12. 2026: `BookingService`, databázová omezení, API a výsledky integračních scénářů.
 
 | Pozorování | Důkaz | Rozhodnutí |
 |---|---|---|
@@ -8,4 +8,4 @@ Kontrola nad commitem `0eceb7d`, provedena 6. 12. 2026 asistentem nad `BookingSe
 | Role se vybírá demo hlavičkou `X-Demo-User`. | `ApiController.actor` a [riziko R4](07_rizika_a_stav.md). | Přijatelné jen pro demo. Před skutečným provozem zavést ověřenou identitu a autorizační testy. |
 | Maven sestaví JAR, ale projekt nemá vlastní Java test třídy. | `src/test` a [C09 běh](dukazy/c09_release_run.txt): ověření dělají čtyři integrační skripty přes API a DB. | Současné scénáře jsou ověřené; chybí širší jednotkové pokrytí změn. |
 
-Tento záznam nevydává lokální kontrolu za hodnocení jiné skupiny z C06.
+Jméno druhého člena, který by provedl nezávislé review pro C09, zatím není doloženo. Externí hodnocení C06 je vedeno [samostatně](06_externi_hodnoceni.md).

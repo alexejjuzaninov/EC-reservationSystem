@@ -1,6 +1,6 @@
 # C11 · Plán ověření s uživatelem
 
-**Produkt:** EC Reservation, web na `http://localhost:18080`. Plán a testovací data vycházejí z commitu `0eceb7d`; před sezením se znovu zapíše přesný testovaný commit. Řidič hledá nabíječku a chce mít jistý termín. Vlastník vybrané stanice schvaluje žádosti. Veřejný náhled je jen pro prohlížení, proto se úlohy provedou na místní testovací instanci.
+**Produkt:** EC Reservation. [Online demo](https://ec.vezem1r.com/) běží přes Cloudflare a ukazuje rozhraní, změny se však neukládají. Úlohy proto proběhnou na místní instanci `http://localhost:18080`. Data vycházejí z commitu `0eceb7d`; před sezením se zapíše přesný testovaný commit.
 
 **Prostředí:** samostatný Compose projekt `swi-validation` s testovacími daty; postup spuštění je v [README](../README.md). Role se přepíná v horní liště. Pro scénáře použijeme řidičku Anna, vlastníka Ilya a stanici **Stromovka Home Charger** v Praze, která vyžaduje souhlas vlastníka. [Příprava dat](dukazy/c11_priprava.txt) ověřila volný termín pro A1 a samostatnou potvrzenou rezervaci pro A2; oba termíny jsou na kartě. Testovací záznamy se po sezení ponechají v izolované DB jako evidence, potom lze celý projekt zastavit bez zásahu do ostatních dat.
 

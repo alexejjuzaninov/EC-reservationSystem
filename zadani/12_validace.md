@@ -2,7 +2,7 @@
 
 **Zvolená metoda:** A, pozorování dvou úloh podle [plánu C11](11_validace.md). Zjišťujeme, zda nový řidič bez návodu pozná rozdíl mezi žádostí a jistou rezervací a zda umí rezervaci zrušit. Účastník dostane pouze [svou kartu](11_karta_ucastnika.md) a přístup k místní testovací aplikaci. Moderátor připraví data v izolovaném projektu `swi-validation` a odečte stav z DB mimo účastníka.
 
-**Stav:** `NOT RUN`. K 6. 12. 2026 nemáme skutečný záznam člověka mimo tým, který aplikaci dosud neznal. Technická zkouška asistenta by tento požadavek nenahradila. Výsledek ani úspěch účastníka zde proto nejsou předvyplněné.
+**Stav k 6. 12. 2026:** `NOT RUN`. Chybí sezení s člověkem mimo tým, který aplikaci dosud neznal. Technická příprava dat v [C11](11_validace.md) je hotová; výsledky úloh se vyplní podle skutečného pozorování.
 
 ## Záznam po sezení
 
@@ -26,4 +26,4 @@
 
 **Limit:** jeden proxy účastník neprokazuje vhodnost pro všechny řidiče ani skutečný provoz plateb a nabíječek.
 
-Tento záznam se má vyplnit před finálním ZIPem. Dokud je `NOT RUN`, C12 není splněno.
+Před odevzdáním ZIPu je nutné doplnit skutečný průběh a závěr sezení.

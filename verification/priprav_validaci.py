@@ -8,7 +8,9 @@ import datetime as dt
 import os
 import pathlib
 import subprocess
+import time
 import urllib.parse
+import urllib.request
 
 from overeni_rezervaci import ANNA, ILYA, STATION, api, booking_state, find_slot
 
@@ -19,6 +21,19 @@ if PROJECT != "swi-validation":
 os.environ["COMPOSE_PROJECT_NAME"] = PROJECT
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "zadani" / "dukazy" / "c11_priprava.txt"
+
+
+def wait_api():
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:18080/api/users", timeout=3) as response:
+                if response.status == 200:
+                    return
+        except Exception:
+            pass
+        time.sleep(2)
+    raise RuntimeError("Validation API did not start in two minutes")
 
 
 def different_slot(first_start):
@@ -35,6 +50,7 @@ def different_slot(first_start):
 
 
 def main():
+    wait_api()
     first_start, first_end = find_slot()
     second_start, second_end = different_slot(first_start)
     payload = {"stationId": STATION, "startAt": second_start, "endAt": second_end}

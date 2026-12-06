@@ -1,61 +1,61 @@
-C09 release check · 2026-12-06T15:34:35+00:00
-OS: win32; Python: 3.14.7; project: swi-release-check
+C09 release check · 2026-12-06T15:38:08+00:00
+OS: win32; Python: 3.12.10; project: swi-release-check
 
 Source identity
 $ git rev-parse HEAD
 exit=0
-7065561d2b77a39f032f699646eff49d47bd4408
-Source commit: 7065561d2b77a39f032f699646eff49d47bd4408
-Working tree: dirty; inspect diff before release
+0eceb7d41646c4ca9980398121e0077b05475fc0
+Source commit: 0eceb7d41646c4ca9980398121e0077b05475fc0
+Working tree: clean
 
 Maven build
 $ C:\Users\Ivan\tools\apache-maven-3.9.16\bin\mvn.CMD -B -ntp clean verify
 exit=0
 [INFO] --- jar:3.5.1:jar (default-jar) @ reservation-preview ---
-[INFO] Building jar: C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\reservation-preview-0.1.0.jar
-[INFO] 
+[INFO] Building jar: C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\c09-clean-checkout\target\reservation-preview-0.1.0.jar
+[INFO]
 [INFO] --- spring-boot:4.1.2:repackage (repackage) @ reservation-preview ---
-[INFO] Replacing main artifact C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\reservation-preview-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
-[INFO] The original artifact has been renamed to C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\reservation-preview-0.1.0.jar.original
+[INFO] Replacing main artifact C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\c09-clean-checkout\target\reservation-preview-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Ivan\Documents\projects\EC-reservationSystem\target\c09-clean-checkout\target\reservation-preview-0.1.0.jar.original
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.253 s
-[INFO] Finished at: 2026-12-06T16:34:39+01:00
+[INFO] Total time:  3.201 s
+[INFO] Finished at: 2026-12-06T16:38:12+01:00
 [INFO] ------------------------------------------------------------------------
-Artifact: target\reservation-preview-0.1.0.jar; SHA-256: 2b811967762c30923dfed8d6b12ce510971cb22a7bcae7754f5af0ef741b648a
+Artifact: target\reservation-preview-0.1.0.jar; SHA-256: ed50bf4022731c5ba47686aa87f0d5faa155d61f06e49b9b3a639cd0fcebc05a
 
 Compose build and start
 $ docker compose -p swi-release-check up -d --build
 exit=0
- Container swi-release-check-db-primary-1 Waiting 
- Container swi-release-check-db-primary-1 Healthy 
- Container swi-release-check-db-replica-1 Starting 
- Container swi-release-check-db-replica-1 Started 
- Container swi-release-check-db-primary-1 Waiting 
- Container swi-release-check-db-replica-1 Waiting 
- Container swi-release-check-redis-1 Waiting 
- Container swi-release-check-db-primary-1 Healthy 
- Container swi-release-check-redis-1 Healthy 
- Container swi-release-check-db-replica-1 Healthy 
- Container swi-release-check-app-1 Starting 
- Container swi-release-check-app-1 Started 
+ Container swi-release-check-redis-1 Started
+ Container swi-release-check-db-primary-1 Healthy
+ Container swi-release-check-db-replica-1 Starting
+ Container swi-release-check-db-replica-1 Started
+ Container swi-release-check-db-primary-1 Waiting
+ Container swi-release-check-db-replica-1 Waiting
+ Container swi-release-check-redis-1 Waiting
+ Container swi-release-check-db-primary-1 Healthy
+ Container swi-release-check-redis-1 Healthy
+ Container swi-release-check-db-replica-1 Healthy
+ Container swi-release-check-app-1 Starting
+ Container swi-release-check-app-1 Started
 API smoke: GET /api/users -> 200
 
 overeni_rezervaci.py
-$ C:\Users\Ivan\AppData\Local\Python\pythoncore-3.14-64\python.exe verification/overeni_rezervaci.py
+$ C:\Users\Ivan\AppData\Local\Programs\Python\Python312\python.exe verification/overeni_rezervaci.py
 exit=0
 Zkušební termín: 2027-02-09T12:00:00Z až 2027-02-09T13:00:00Z
 OK  vytvoření návrhu HTTP: 201
 OK  návrh v databázi: DRAFT
-OK  návrh nemá účetní událost: 
-OK  návrh nemá platbu: 
+OK  návrh nemá účetní událost:
+OK  návrh nemá platbu:
 OK  potvrzení požadavku HTTP: 200
 OK  stav čeká na vlastníka: PENDING_APPROVAL
 OK  stav v databázi: PENDING_APPROVAL
 OK  čekání vytváří pouze REQUESTED: REQUESTED
-OK  čekání nemá platbu: 
-OK  přístupový pokyn není zveřejněn: 
+OK  čekání nemá platbu:
+OK  přístupový pokyn není zveřejněn:
 OK  cizí řidič nesmí schválit: 403
 OK  stav po zakázaném pokusu: PENDING_APPROVAL
 OK  vlastník schválí HTTP: 200
@@ -72,12 +72,12 @@ OK  uvolněný termín jde znovu požádat: 200
 OK  druhá žádost čeká: PENDING_APPROVAL
 OK  zamítnutí HTTP: 200
 OK  zamítnutý stav v databázi: REJECTED
-OK  zamítnutí bez platby: 
+OK  zamítnutí bez platby:
 OK  simulovaná platba po zrušení: CANCELLED
-TEST OK; vytvořené záznamy: 04d86f63-277e-4a13-ab67-94f6a35462db, cdede1de-c39a-4786-b72d-208abd408ae4
+TEST OK; vytvořené záznamy: 2d5c601d-c8a1-476d-8550-2fd9d225830b, 0482e167-7ffa-4eec-a58d-9f8c9e5d707c
 
 overeni_paralelniho_schvaleni.py
-$ C:\Users\Ivan\AppData\Local\Python\pythoncore-3.14-64\python.exe verification/overeni_paralelniho_schvaleni.py
+$ C:\Users\Ivan\AppData\Local\Programs\Python\Python312\python.exe verification/overeni_paralelniho_schvaleni.py
 exit=0
 OK  návrh vytvořen: 201
 OK  žádost podána: 200
@@ -88,10 +88,10 @@ OK  jeden potvrzený a jeden čekající stav: ['CONFIRMED', 'PENDING_APPROVAL']
 OK  DB oracle: právě jeden obsazený slot: 1
 OK  úklid žádosti: 200
 OK  úklid žádosti: 200
-TEST OK; záznamy: e73b14e4-904f-4bcd-abae-b5eb7c873fe8 366f59a4-82b1-4dda-a215-cb9393a2b0b4
+TEST OK; záznamy: 7b80b298-bcaf-4bbf-9ccc-78701bdfe629 68592cb7-3ded-4712-8550-d16f653b239d
 
 overeni_soubehu_a_expirace.py
-$ C:\Users\Ivan\AppData\Local\Python\pythoncore-3.14-64\python.exe verification/overeni_soubehu_a_expirace.py
+$ C:\Users\Ivan\AppData\Local\Programs\Python\Python312\python.exe verification/overeni_soubehu_a_expirace.py
 exit=0
 OK  vytvoření návrhu: 201
 OK  podání žádosti: 200
@@ -113,11 +113,11 @@ OK  žádost čeká: PENDING_APPROVAL
 OK  přesun testovací žádosti do minulosti: UPDATE 1
 OK  plánovač ukončil nevyřízenou žádost: EXPIRED
 OK  expirace má událost: REQUESTED,EXPIRED
-OK  expirace nemá platbu: 
-TEST OK; záznamy: d7bc5098-5ee8-4459-accd-73f823463a82 9173f348-e02e-48a3-bb86-037be5297dd1 dc3207cd-2166-4b42-ab11-ef7c8dfb0190
+OK  expirace nemá platbu:
+TEST OK; záznamy: 9f4edf52-f395-4d81-a6e9-8bc1c78fe903 9ed20fde-120c-4934-b411-2bc52bdedf30 fcfa9cf2-d051-4d01-9851-b420d1e0da7d
 
 overeni_politiky_stanice.py
-$ C:\Users\Ivan\AppData\Local\Python\pythoncore-3.14-64\python.exe verification/overeni_politiky_stanice.py
+$ C:\Users\Ivan\AppData\Local\Programs\Python\Python312\python.exe verification/overeni_politiky_stanice.py
 exit=0
 OK  vlastník vypne schvalování: 200
 OK  odpověď obsahuje nové pravidlo: False

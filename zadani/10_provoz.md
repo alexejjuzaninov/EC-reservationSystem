@@ -1,6 +1,6 @@
 # C10 · Provozní zkouška
 
-Zkouška proběhla 6. 12. 2026 na samostatném Compose projektu `swi-c09c10`. Výchozí zdrojový commit `7065561` byl doplněn o jednu diagnostickou odpověď v `ApiErrors`; přesná výsledná verze je uvedena v [C09](09_release.md). Data jsou pouze demo účty a budoucí testovací termíny. Příkaz `python verification/provozni_scenare.py` lze zopakovat; [záznam běhu](dukazy/c10_provozni_scenare.txt) obsahuje HTTP výsledky, ID záznamů, nezávislé čtení DB a krátký výřez logů.
+Zkouška proběhla 6. 12. 2026 na commitu `0eceb7d` v samostatném Compose projektu `swi-c09c10`. Data jsou pouze demo účty a budoucí testovací termíny. Příkaz `python verification/provozni_scenare.py` lze zopakovat; [záznam běhu](dukazy/c10_provozni_scenare.txt) obsahuje HTTP výsledky, ID záznamů, nezávislé čtení DB a krátký výřez logů.
 
 | Situace | Očekávání | Pozorováno a ověřeno |
 |---|---|---|

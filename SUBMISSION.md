@@ -45,7 +45,7 @@
 | C03 | [AS-IS, varianty, ADR a cílové pohledy](zadani/03_architektura_a_rozhodnuti.md) |
 | C04 | [Místní měření kvality](zadani/04_kvalita_a_mereni.md); samostatný výstup C04 finální zadání nevyžaduje |
 | C05 | [Detailní návrh a DB testy](zadani/05_detailni_navrh_a_testy.md) |
-| C06 | [Externí hodnocení](zadani/06_externi_hodnoceni.md): týmu nebyl přidělen projekt jiné skupiny; hodnocení neproběhlo |
+| C06 | [Externí hodnocení](zadani/06_externi_hodnoceni.md): týmu nebyl přidělen projekt jiné skupiny; hodnocení neproběhlo, vyučující je podle týmu informován |
 | C07 | [Technická kontrola](zadani/07_technicke_review.md), [rizika a status](zadani/07_rizika_a_stav.md), [šest snímků](zadani/stav_projektu.pptx) |
 | C08 | [Řízená změna CR-01 a rozhodnutí ACCEPT](zadani/08_rizena_zmena_a_predani.md) |
 | C09 | [Kandidát verze](zadani/09_release.md), [CI success](zadani/dukazy/c09_ci.txt), [čistý běh Alekseje Južaninova](zadani/dukazy/c09_peer_run_aleksej.txt); review bez připomínek, demo GO |
